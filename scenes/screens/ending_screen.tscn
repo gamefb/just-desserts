@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/ending_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/chef_evil.png" id="2"]
+[ext_resource type="Theme" path="res://theme/main_theme.tres" id="theme"]
+
+[node name="EndingScreen" type="Control"]
+theme = ExtResource("theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(980, 0)
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Picture" type="TextureRect" parent="Center/Panel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 328)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Banner" type="Label" parent="Center/Panel/Row/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Huge"
+theme_override_font_sizes/font_size = 76
+text = "WEEK SURVIVED"
+
+[node name="Blurb" type="Label" parent="Center/Panel/Row/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bold"
+text = "Friday night. The diner is still open, and nobody suspects a thing."
+autowrap_mode = 3
+
+[node name="RankPanel" type="PanelContainer" parent="Center/Panel/Row/VBox"]
+layout_mode = 2
+theme_type_variation = &"DarkPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Row/VBox/RankPanel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Score" type="Label" parent="Center/Panel/Row/VBox/RankPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLight"
+theme_override_colors/font_color = Color(0.969, 0.788, 0.282, 1)
+text = "1420 pettiness"
+
+[node name="Rank" type="Label" parent="Center/Panel/Row/VBox/RankPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubheadingLight"
+text = "Head Chef of Petty Cuisine"
+autowrap_mode = 3
+
+[node name="RankBlurb" type="Label" parent="Center/Panel/Row/VBox/RankPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLight"
+text = "They rave about the food. They never suspect the food."
+autowrap_mode = 3
+
+[node name="Stats" type="GridContainer" parent="Center/Panel/Row/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Row/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AgainButton" type="Button" parent="Center/Panel/Row/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GreenButton"
+text = "Another week"
+
+[node name="TitleButton" type="Button" parent="Center/Panel/Row/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Title screen"

@@ -1,0 +1,14 @@
+# Godot 4 cache and editor data
+.godot/
+*.translation
+
+# Exported builds
+build/
+
+# Python scratch from the art scripts
+__pycache__/
+*.pyc
+
+# OS clutter
+.DS_Store
+Thumbs.db

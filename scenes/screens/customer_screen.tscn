@@ -1,0 +1,242 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/customer_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/customers/chad_idle.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/bubble_tail.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/dishes/burger.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/chef_idle.png" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/need_chip.tscn" id="6"]
+[ext_resource type="Theme" path="res://theme/main_theme.tres" id="theme"]
+
+[node name="CustomerScreen" type="Control"]
+theme = ExtResource("theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Left" type="VBoxContainer" parent="Margin/Row"]
+custom_minimum_size = Vector2(312, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PortraitFrame" type="PanelContainer" parent="Margin/Row/Left"]
+layout_mode = 2
+theme_type_variation = &"WhitePanel"
+
+[node name="Portrait" type="TextureRect" parent="Margin/Row/Left/PortraitFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NamePlate" type="PanelContainer" parent="Margin/Row/Left"]
+layout_mode = 2
+theme_type_variation = &"DarkPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Row/Left/NamePlate"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="Margin/Row/Left/NamePlate/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubheadingLight"
+text = "Chad"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Row/Left/NamePlate/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLight"
+theme_override_colors/font_color = Color(0.992, 0.91, 0.604, 1)
+text = "Crypto Bro"
+horizontal_alignment = 1
+
+[node name="Standards" type="PanelContainer" parent="Margin/Row/Left"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Row/Left/Standards"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Margin/Row/Left/Standards/VBox"]
+layout_mode = 2
+theme_type_variation = &"SmallBold"
+text = "Won't eat it unless:"
+
+[node name="Chips" type="HBoxContainer" parent="Margin/Row/Left/Standards/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NeedTaste" parent="Margin/Row/Left/Standards/VBox/Chips" instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NeedLooks" parent="Margin/Row/Left/Standards/VBox/Chips" instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="Margin/Row/Left/Standards/VBox"]
+layout_mode = 2
+theme_type_variation = &"SmallBold"
+text = "Stomach gives out at:"
+
+[node name="NeedTough" parent="Margin/Row/Left/Standards/VBox" instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="GrudgePanel" type="PanelContainer" parent="Margin/Row/Right"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Row/Right/GrudgePanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="GrudgeTag" type="PanelContainer" parent="Margin/Row/Right/GrudgePanel/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PillTaste"
+
+[node name="Text" type="Label" parent="Margin/Row/Right/GrudgePanel/Row/GrudgeTag"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallBold"
+text = "GRUDGE"
+
+[node name="Grudge" type="Label" parent="Margin/Row/Right/GrudgePanel/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Bold"
+text = "Snapped his fingers at you. Twice."
+autowrap_mode = 3
+
+[node name="BubbleRow" type="HBoxContainer" parent="Margin/Row/Right"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = -4
+
+[node name="Tail" type="TextureRect" parent="Margin/Row/Right/BubbleRow"]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bubble" type="PanelContainer" parent="Margin/Row/Right/BubbleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BubblePanel"
+
+[node name="Speech" type="RichTextLabel" parent="Margin/Row/Right/BubbleRow/Bubble"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "What the customer says."
+scroll_active = false
+
+[node name="OrderPanel" type="PanelContainer" parent="Margin/Row/Right"]
+layout_mode = 2
+theme_type_variation = &"WhitePanel"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Row/Right/OrderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DishIcon" type="TextureRect" parent="Margin/Row/Right/OrderPanel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Row/Right/OrderPanel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="DishName" type="Label" parent="Margin/Row/Right/OrderPanel/Row/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subheading"
+text = "Order: Burger"
+
+[node name="DishPerk" type="Label" parent="Margin/Row/Right/OrderPanel/Row/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Small"
+text = "Greasy toppings get +1 Taste on a burger."
+
+[node name="Bottom" type="HBoxContainer" parent="Margin/Row/Right"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ThoughtPanel" type="PanelContainer" parent="Margin/Row/Right/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DarkPanel"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Row/Right/Bottom/ThoughtPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Chef" type="TextureRect" parent="Margin/Row/Right/Bottom/ThoughtPanel/Row"]
+custom_minimum_size = Vector2(48, 62)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Thought" type="Label" parent="Margin/Row/Right/Bottom/ThoughtPanel/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Light"
+text = "(He snapped. His. Fingers. At ME.)"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="KitchenButton" type="Button" parent="Margin/Row/Right/Bottom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 72)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"GreenButton"
+text = "To the kitchen"
