@@ -2,6 +2,8 @@
 
 A petty revenge cooking game for **Godot 4.8**. Five-star food, one-star aftermath.
 
+![Just Desserts title screen](docs/screenshots/title.png)
+
 You run a diner. Some customers are rude, and you remember. Cook them a meal
 that tastes and looks good enough to earn a glowing review, and is quietly
 terrible for their stomach. Be kind to the nice ones, and don't let the health
@@ -9,6 +11,14 @@ department connect the dots before Friday night.
 
 It is a 2D menu game: every screen is buttons and panels, played with the
 mouse or by touch.
+
+## Screenshots
+
+| A customer with a grudge | The kitchen |
+| --- | --- |
+| ![Gary, your old landlord, orders a taco and drops two clues](docs/screenshots/customer.png) | ![Pantry of toppings, the order ticket, and the plate with its meters](docs/screenshots/kitchen.png) |
+| **The verdict** | **Friday night** |
+| ![Revenge served: a five-star review from a very green Gary](docs/screenshots/result.png) | ![Week survived, ranked Five-Star Menace](docs/screenshots/ending.png) |
 
 ## Play it
 
@@ -69,6 +79,7 @@ Taste each.
 | `theme/main_theme.tres` | Fonts, buttons, panels, meters |
 | `assets/` | Pixel art, sounds, fonts |
 | `art_src/` | Python scripts that generated the art and sounds |
+| `docs/` | README screenshots (ignored by Godot, left out of builds) |
 
 ## Changing things
 
